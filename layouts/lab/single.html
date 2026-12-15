@@ -3,6 +3,13 @@
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
     <style>
+        .wrapper > main > .container:has(> .page.lab .lab-app-frame) {
+            padding-inline: 0;
+        }
+        .page.lab:has(.lab-app-frame) {
+            width: 100%;
+            max-width: none;
+        }
         .lab-app-frame {
             display: block;
             width: 100%;
