@@ -41,8 +41,8 @@ jobs:
         run: sudo snap install dart-sass
       - name: Checkout
         uses: actions/checkout@v3
-        with:
-          submodules: recursive
+      - name: Initialize LoveIt theme
+        run: git submodule update --init --recursive -- themes/LoveIt
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v3

@@ -1,3 +1,15 @@
 [submodule "themes/LoveIt"]
 	path = themes/LoveIt
 	url = https://github.com/dillonzq/LoveIt.git
+[submodule "lab/vue-sudoku-solver"]
+	path = lab/vue-sudoku-solver
+	url = https://github.com/DarkGoldBar/vue-sudoku-solver.git
+[submodule "lab/catch-goose"]
+	path = lab/catch-goose
+	url = https://github.com/DarkGoldBar/catch-goose.git
+[submodule "lab/stlite-data-explorer"]
+	path = lab/stlite-data-explorer
+	url = https://github.com/DarkGoldBar/stlite-data-explorer.git
+[submodule "lab/word-weeper"]
+	path = lab/word-weeper
+	url = https://github.com/DarkGoldBar/word-weeper.git
