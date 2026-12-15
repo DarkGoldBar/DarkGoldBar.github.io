@@ -4,8 +4,8 @@ subtitle: "手搓的，就是最好的"
 date: 2023-03-19T14:02:00+08:00
 lastmod: 2023-03-19T14:02:00+08:00
 draft: false
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: "无服务器博客评论系统制作教程，使用aws-lambda + dynamodb作后端"
 license: ""
 images: []

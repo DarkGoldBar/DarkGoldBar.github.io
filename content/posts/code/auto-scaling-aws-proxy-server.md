@@ -4,8 +4,8 @@ subtitle: "Auto Scaling Aws Proxy Server"
 date: 2024-08-05T12:00:00+08:00
 lastmod: 2024-08-05T12:00:00+08:00
 draft: true
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: ""
 license: ""
 images: []

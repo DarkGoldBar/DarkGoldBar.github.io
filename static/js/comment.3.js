@@ -21,7 +21,7 @@ function dcomInit() {
         <div>
             <input class="button" type="submit" value="提交评论">
         </div>
-        <sub>Powered by <a href="https://darkgoldbar.github.io/posts/code/create-a-severless-blog-comment-system/">D-comment</a></sub>
+        <sub>Powered by <a href="/posts/code/create-a-severless-blog-comment-system/">D-comment</a></sub>
     </form>
     <hr>
     <div class="comments"></div>
@@ -161,31 +161,41 @@ function dcomVC() {
     dcomVCRequest(doUpdate);
 }
 
-function dcomVCRequest(doUpdate) {
+async function dcomVCRequest(doUpdate) {
     const url = new URL('visit', dcomServer);
-    const options = doUpdate
-        ? {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ url: dcomPage })
-        }
-        : { method: 'GET' };
+    const readUrl = new URL(url);
+    readUrl.searchParams.set('url', dcomPage);
 
-    if (!doUpdate) {
-        url.searchParams.set('url', dcomPage);
+    let previousVisit;
+    try {
+        previousVisit = await dcomVCFetch(readUrl, { cache: 'no-store' });
+    } catch (error) {
+        console.log('d-comment:', error);
     }
 
-    fetch(url, options)
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error(response.status);
-            }
-            return response.json();
-        })
-        .then(function (data) {
-            dcomVCRender(data.visit_count, data.item && data.item.updated_at);
-        })
-        .catch(function (error) {
+    let stats = previousVisit;
+    if (doUpdate) {
+        try {
+            stats = await dcomVCFetch(url, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ url: dcomPage })
+            });
+        } catch (error) {
             console.log('d-comment:', error);
-        });
+        }
+    }
+
+    if (stats) {
+        const previousTime = previousVisit?.item?.updated_at;
+        dcomVCRender(stats.visit_count, previousTime);
+    }
+}
+
+async function dcomVCFetch(url, options) {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+        throw new Error(response.status);
+    }
+    return response.json();
 }

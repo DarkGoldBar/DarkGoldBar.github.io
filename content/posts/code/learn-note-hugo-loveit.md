@@ -4,8 +4,8 @@ subtitle: ""
 date: 2022-10-24T14:41:20+08:00
 lastmod: 2023-01-28T11:50:00+08:00
 draft: false
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: "Hugo-LoveIt代码笔记"
 license: ""
 images: []

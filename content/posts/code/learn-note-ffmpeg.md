@@ -4,8 +4,8 @@ subtitle: ""
 date: 2022-11-15T15:30:00+08:00
 lastmod: 2023-03-07T17:24:00+08:00
 draft: true
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: "常用ffmpeg命令，和部分命令的参数解释"
 license: ""
 images: []

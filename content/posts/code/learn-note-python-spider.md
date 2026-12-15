@@ -4,8 +4,8 @@ subtitle: ""
 date: 2023-01-18T13:54:00+08:00
 lastmod: 2023-05-16T16:53:00+08:00
 draft: false
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: "python爬虫代码笔记"
 license: ""
 images: []

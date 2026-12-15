@@ -4,8 +4,8 @@ subtitle: ""
 date: 2022-12-16T09:59:51+08:00
 lastmod: 2023-01-28T11:20:00+08:00
 draft: false
-author: ""
-authorLink: ""
+author: "Darkgoldbar"
+authorLink: "https://github.com/DarkGoldBar/"
 description: "去除网页版飞书水印"
 license: ""
 images: []

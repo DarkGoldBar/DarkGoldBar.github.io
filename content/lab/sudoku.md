@@ -6,4 +6,4 @@ draft: false
 aliases:
 ---
 
-<iframe class="lab-app-frame" src="https://DarkGoldBar.github.io/vue-sudoku-solver/" title="数独" loading="eager"></iframe>
+<iframe class="lab-app-frame" style="--lab-frame-min-height: 48rem" src="https://DarkGoldBar.github.io/vue-sudoku-solver/" title="数独" loading="eager"></iframe>

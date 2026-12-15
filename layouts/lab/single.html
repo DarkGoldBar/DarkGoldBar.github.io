@@ -6,8 +6,7 @@
         .lab-app-frame {
             display: block;
             width: 100%;
-            height: calc(100vh - 8rem);
-            min-height: 36rem;
+            height: max(var(--lab-frame-min-height, 36rem), calc(100vh - 8rem));
             border: 0;
         }
         .lab-visitor-count {
@@ -22,4 +21,29 @@
         <div class="post-meta lab-visitor-count" id="d-counter"></div>
         <script src="{{ "js/comment.3.js" | relURL }}"></script>
     </article>
+    <script>
+        const labFrames = Array.from(document.querySelectorAll('.lab iframe.lab-app-frame'));
+        if (labFrames.length) {
+            window.addEventListener('message', (event) => {
+                const { type, height } = event.data ?? {};
+                if (type !== 'lab:height' || !Number.isSafeInteger(height) || height <= 0) {
+                    return;
+                }
+
+                const frame = labFrames.find((frame) =>
+                    frame.contentWindow === event.source && new URL(frame.src).origin === event.origin
+                );
+                if (frame) {
+                    frame.style.height = height + 'px';
+                }
+            });
+
+            for (const frame of labFrames) {
+                frame.addEventListener('load', () => {
+                    frame.style.removeProperty('height');
+                    frame.contentWindow.postMessage({ type: 'lab:measure' }, new URL(frame.src).origin);
+                });
+            }
+        }
+    </script>
 {{- end -}}
