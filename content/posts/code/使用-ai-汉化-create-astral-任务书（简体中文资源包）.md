@@ -1,9 +1,9 @@
 ---
 title: '使用 AI 汉化 Create: Astral 任务书（简体中文资源包）'
-date: 2026-12-29T23:30:00
+date: 2026-12-29T23:30:00+08:00
 draft: false
 description: 使用 GPT-6.2 Sol 和 ChatGPT CLI 汉化机械动力：星界 FTB Quests 任务书，提供独立简体中文资源包下载。
-featuredImage: /images/code/qr-code-20261229-233146.png
+featuredImage: https://github.com/DarkGoldBar/DarkGoldBar.github.io/blob/main/content/posts/code/static/images/code/qr-code-20261229-233146.png?raw=true
 tags:
   - Minecraft
   - AI
